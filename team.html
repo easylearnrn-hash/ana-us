@@ -5,6 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Board of Directors &mdash; Armenian Nurses Association of the United States</title>
 <meta name="description" content="Official Board of Directors for the Armenian Nurses Association of the United States.">
+<link rel="canonical" href="https://ana-us.com/team.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:title" content="Board of Directors | Armenian Nurses Association of the United States">
+<meta property="og:description" content="Official Board of Directors for the Armenian Nurses Association of the United States.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ana-us.com/team.html">
+<meta property="og:image" content="https://ana-us.com/Photos/Logo_transparent.png">
+<meta property="og:image:alt" content="Official seal of the Armenian Nurses Association of the United States">
+<meta property="og:site_name" content="Armenian Nurses Association of the United States">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Board of Directors | Armenian Nurses Association of the United States">
+<meta name="twitter:description" content="Official Board of Directors for the Armenian Nurses Association of the United States.">
+<meta name="twitter:image" content="https://ana-us.com/Photos/Logo_transparent.png">
+<script>
+  // Direct section links jump instantly on first load, then normal smooth scrolling resumes.
+  if (location.hash) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('load', function () {
+      setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 800);
+    });
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
@@ -260,31 +286,78 @@
     .modal-header{padding:28px 24px 22px;}
     .footer-grid{grid-template-columns:1fr 1fr;}
   }
+
+  /* ===== ACCESSIBILITY & NAVIGATION CORRECTIONS =====
+     Additive only. Invisible to mouse/touch visitors on desktop; the menu button exists only where the
+     existing navigation is hidden or cannot fit (<= 818px). */
+  html{scroll-padding-top:72px;}
+  .nav-links li > .nav-cta{display:block;}
+
+  .skip-link{position:absolute;left:16px;top:-200px;z-index:10000;padding:12px 20px;background:var(--gold);color:var(--dark);font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;}
+  .skip-link:focus{top:16px;}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .board-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px;}
+  main:focus{outline:none;}
+
+  .nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:0.5px solid var(--border);border-radius:2px;color:var(--gold);cursor:pointer;}
+  .nav-toggle-bars,.nav-toggle-bars::before,.nav-toggle-bars::after{display:block;width:20px;height:1.5px;background:currentColor;transition:transform 0.3s ease,background 0.3s ease;}
+  .nav-toggle-bars{position:relative;}
+  .nav-toggle-bars::before,.nav-toggle-bars::after{content:'';position:absolute;left:0;}
+  .nav-toggle-bars::before{top:-6px;}
+  .nav-toggle-bars::after{top:6px;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars{background:transparent;}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before{top:0;transform:rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after{top:0;transform:rotate(-45deg);}
+
+  @media(max-width:818px){
+    .nav-toggle{display:inline-flex;}
+    .nav-links{display:none;position:absolute;top:calc(100% + 0.5px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 32px;height:calc(100vh - 72px);height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;background:var(--dark);}
+    .nav-links.open{display:flex;}
+    .nav-links li{border-bottom:0.5px solid var(--border-light);}
+    .nav-links li:last-child{border-bottom:0;padding:24px 32px 0;}
+    .nav-links a{display:block;padding:18px 32px;}
+    .nav-links a::after{display:none;}
+    .nav-links .nav-cta{padding:14px 22px;text-align:center;}
+    html.nav-open{overflow:hidden;scrollbar-gutter:stable;}
+    html.nav-open nav{background:var(--dark) !important;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;transition-delay:0s !important;}
+  }
 </style>
 </head>
 <body>
 
-<nav id="mainNav">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+<nav id="mainNav" aria-label="Primary">
   <a href="index.html" class="nav-logo">
-    <img src="Photos/Logo_transparent.png" alt="ANA-US" class="nav-logo-img">
+    <img src="Photos/Logo_transparent.png" alt="" class="nav-logo-img">
     <div class="nav-logo-text">
       <span class="nav-abbr">ANA-US</span>
       <span class="nav-full">Armenian Nurses Association &middot; USA</span>
     </div>
   </a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+  <ul class="nav-links" id="primary-menu">
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#programs">Programs</a></li>
     <li><a href="index.html#events">Events</a></li>
     <li><a href="index.html#news">News</a></li>
-    <li><a href="team.html" class="active">Leadership</a></li>
-    <a href="index.html#membership" class="nav-cta">Join Now</a>
+    <li><a href="team.html" class="active" aria-current="page">Leadership</a></li>
+    <li><a href="index.html#membership" class="nav-cta">Join Now</a></li>
   </ul>
 </nav>
+</header>
 
+<main id="main" tabindex="-1">
 <!-- HERO — dark red-black matching homepage -->
 <section class="leadership-hero">
-  <img src="Photos/Logo_transparent.png" alt="ANA-US Seal" class="hero-seal">
+  <img src="Photos/Logo_transparent.png" alt="Official seal of the Armenian Nurses Association of the United States" class="hero-seal">
   <p class="hero-org">Armenian Nurses Association of the United States</p>
   <div class="hero-vline"></div>
   <h1 class="hero-title">Board of <em>Directors</em></h1>
@@ -347,9 +420,9 @@ In parallel, he practices as a Perioperative Nurse, supporting surgical teams th
 
 Mr. Anoyan holds an Associate Degree in Nursing and a Bachelor of Science in Nursing, along with a first professional degree in Law (J.D.), providing him with a unique interdisciplinary perspective that bridges healthcare, ethics, and regulatory compliance. He maintains certifications including BLS, ACLS, PALS, wound care, IV therapy, NIH Stroke Scale, OSHA and HIPAA compliance."
         data-email="v.anoyan@ana-us.com"
-        data-photo="Photos/VICE PRESIDENT US.jpeg">
+        data-photo="Photos/VICE%20PRESIDENT%20US.jpeg">
         <div class="card-photo-wrap">
-          <img src="Photos/VICE PRESIDENT US.jpeg" alt="Vahe Anoyan, RN" class="card-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="Photos/VICE%20PRESIDENT%20US.jpeg" alt="Vahe Anoyan, RN" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="card-initials" style="display:none">VA</div>
           <div class="card-overlay">
             <p class="card-excerpt">RN Supervisor &middot; Perioperative &middot; Hospice Case Manager &middot; Burbank, CA</p>
@@ -376,9 +449,9 @@ Mr. Anoyan holds an Associate Degree in Nursing and a Bachelor of Science in Nur
 
 As Director and Board Member, she plays a key role in program delivery, operational leadership, and member engagement initiatives across the association."
         data-email="m.vardanyan@ana-us.com"
-        data-photo="Photos/Maria Vardanyan Photo.PNG">
+        data-photo="Photos/Maria%20Vardanyan%20Photo.PNG">
         <div class="card-photo-wrap">
-          <img src="Photos/Maria Vardanyan Photo.PNG" alt="Maria Vardanyan, MD" class="card-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="Photos/Maria%20Vardanyan%20Photo.PNG" alt="Maria Vardanyan, MD" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="card-initials" style="display:none">MV</div>
           <div class="card-overlay">
             <p class="card-excerpt">Mentorship &middot; Workforce Development &middot; Yerevan</p>
@@ -405,7 +478,7 @@ As Director and Board Member, she plays a key role in program delivery, operatio
         data-email="a.petrosyan@ana-us.com"
         data-photo="Photos/Aleksandr-Petrosyan-Photo.PNG">
         <div class="card-photo-wrap">
-          <img src="Photos/Aleksandr-Petrosyan-Photo.PNG" alt="Aleksandr Petrosyan, RN" class="card-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="Photos/Aleksandr-Petrosyan-Photo.PNG" alt="Aleksandr Petrosyan, RN" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="card-initials" style="display:none">AP</div>
           <div class="card-overlay">
             <p class="card-excerpt">Community Outreach &middot; Prevention &middot; Yerevan</p>
@@ -522,9 +595,9 @@ Academically, Ms. Aslanyan is currently pursuing an Associate Degree in Nursing,
 
 Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultural and linguistic competence to healthcare and professional settings. As a Speaker Member of ANA-US, she is dedicated to supporting the association&rsquo;s mission through professionalism, collaboration, and a commitment to excellence in healthcare practice."
         data-email="a.aslanyan@ana-us.com"
-        data-photo="Photos/Anahit Aslanyan.PNG">
+        data-photo="Photos/Anahit%20Aslanyan.PNG">
         <div class="card-photo-wrap">
-          <img src="Photos/Anahit Aslanyan.PNG" alt="Anahit Aslanyan" class="card-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="Photos/Anahit%20Aslanyan.PNG" alt="Anahit Aslanyan" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="card-initials" style="display:none">AA</div>
           <div class="card-overlay">
             <p class="card-excerpt">Medical Assistant II &middot; Keck Medicine of USC &middot; Los Angeles, CA</p>
@@ -549,9 +622,9 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
         data-specialties="Nursing;Healthcare"
         data-bio="Hasmik Antonova is a member of the Armenian Nurses Association of the United States, committed to advancing professional standards and supporting the Armenian nursing community."
         data-email=""
-        data-photo="Photos/Hasmik Antonova.PNG">
+        data-photo="Photos/Hasmik%20Antonova.PNG">
         <div class="card-photo-wrap">
-          <img src="Photos/Hasmik Antonova.PNG" alt="Hasmik Antonova" class="card-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="Photos/Hasmik%20Antonova.PNG" alt="Hasmik Antonova" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="card-initials" style="display:none">HA</div>
           <div class="card-overlay">
             <p class="card-excerpt">ANA-US Member &middot; United States</p>
@@ -571,10 +644,11 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
     </div>
   </div>
 </section>
+</main>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="memberModal">
-  <div class="modal-panel" id="modalPanel">
+  <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalName">
     <div class="modal-header">
       <div>
         <div class="modal-subtitle" id="modalSubtitle">Title</div>
@@ -585,7 +659,7 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
     </div>
     <div class="modal-body">
       <div class="modal-left">
-        <img id="modalPhoto" class="modal-photo" src="" alt="" style="display:none">
+        <img id="modalPhoto" class="modal-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="display:none">
         <div id="modalInitials" class="modal-initials-box" style="display:none"></div>
       </div>
       <div class="modal-right">
@@ -601,7 +675,7 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
           </div>
           <div class="modal-detail-row">
             <span class="modal-detail-label">Contact</span>
-            <span class="modal-detail-value"><a id="modalEmail" href="#">email</a></span>
+            <span class="modal-detail-value"><a id="modalEmail">email</a></span>
           </div>
         </div>
       </div>
@@ -615,7 +689,7 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
     <div class="footer-grid">
       <div>
         <a href="index.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin-bottom:20px;">
-          <img src="Photos/Logo_transparent.png" alt="ANA-US" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(201,151,58,0.35));flex-shrink:0;">
+          <img src="Photos/Logo_transparent.png" alt="" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(201,151,58,0.35));flex-shrink:0;">
           <span class="footer-brand-text" style="margin-bottom:0;">ANA-US</span>
         </a>
         <p class="footer-tagline">Uniting Armenian nursing professionals across the United States through education, advocacy, and community since 2026.</p>
@@ -647,13 +721,13 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
           <li><a href="index.html#membership">Membership</a></li>
           <li><a href="index.html#events">Events</a></li>
           <li><a href="corporate-partnerships.html">Sponsorship</a></li>
-          <li><a href="mailto:membership@ana-us.com?subject=Volunteer%20Inquiry">Volunteer</a></li>
+          <li><a href="mailto:info@ana-us.com?subject=Volunteer%20Inquiry">Volunteer</a></li>
           <li><a href="mailto:info@ana-us.com">info@ana-us.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">&copy; 2026 Armenian Nurses Association of the United States. All rights reserved.</p>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Armenian Nurses Association of the United States. All rights reserved.</p>
       <div class="footer-legal">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
@@ -664,14 +738,40 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
 </footer>
 
 <script>
-  history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
   const nav = document.getElementById('mainNav');
   window.addEventListener('scroll', () => {
     nav.style.background = window.scrollY > 80 ? 'rgba(14,14,14,0.97)' : 'rgba(14,14,14,0.85)';
   });
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // Accessible mobile menu (the button is only displayed where the desktop navigation cannot fit)
+  (function () {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('primary-menu');
+    if (!toggle || !menu) return;
+    const root = document.documentElement;
+    const narrow = window.matchMedia('(max-width: 818px)');
+    function setOpen(open, returnFocus) {
+      menu.classList.toggle('open', open);
+      root.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && returnFocus) toggle.focus();
+    }
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false, true);
+    });
+    document.addEventListener('click', e => {
+      if (menu.classList.contains('open') && !e.target.closest('nav')) setOpen(false);
+    });
+    const onChange = e => { if (!e.matches) setOpen(false); };
+    if (narrow.addEventListener) narrow.addEventListener('change', onChange); else narrow.addListener(onChange);
+  })();
+
   const overlay = document.getElementById('memberModal');
   const modalClose = document.getElementById('modalClose');
+  let lastTrigger = null;
   function openModal(el) {
     const name = el.getAttribute('data-name') || '';
     const title = el.getAttribute('data-title') || '';
@@ -706,10 +806,16 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
       tag.className = 'modal-tag'; tag.textContent = s.trim(); tagsEl.appendChild(tag);
     });
     const emailEl = document.getElementById('modalEmail');
-    emailEl.textContent = email; emailEl.href = email ? 'mailto:' + email : '#';
+    emailEl.textContent = email;
+    if (email) { emailEl.href = 'mailto:' + email; } else { emailEl.removeAttribute('href'); }
+    lastTrigger = el;
     overlay.classList.add('open'); document.body.style.overflow = 'hidden'; modalClose.focus();
   }
-  function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  function closeModal() {
+    const wasOpen = overlay.classList.contains('open');
+    overlay.classList.remove('open'); document.body.style.overflow = '';
+    if (wasOpen && lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+  }
   document.querySelectorAll('.board-card').forEach(el => {
     el.addEventListener('click', () => openModal(el));
     el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');

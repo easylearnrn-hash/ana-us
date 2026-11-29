@@ -6,18 +6,42 @@
 <title>ANA-US | Advancing Nursing. Strengthening Communities.</title>
 <meta name="description" content="The Armenian Nurses Association of the United States is a California nonprofit public benefit corporation and federally recognized 501(c)(3) public charity supporting nursing education, leadership and community health.">
 <link rel="canonical" href="https://ana-us.com/">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:title" content="Armenian Nurses Association of the United States">
 <meta property="og:description" content="Advancing nursing excellence, professional development and community health through education, mentorship and collaboration.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ana-us.com/">
 <meta property="og:image" content="https://ana-us.com/Photos/Logo_transparent.png">
+<meta property="og:image:width" content="822">
+<meta property="og:image:height" content="830">
+<meta property="og:image:alt" content="Official seal of the Armenian Nurses Association of the United States">
+<meta property="og:site_name" content="Armenian Nurses Association of the United States">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Armenian Nurses Association of the United States">
+<meta name="twitter:description" content="Advancing nursing excellence, professional development and community health through education, mentorship and collaboration.">
+<meta name="twitter:image" content="https://ana-us.com/Photos/Logo_transparent.png">
+<meta name="twitter:image:alt" content="Official seal of the Armenian Nurses Association of the United States">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NGO","name":"Armenian Nurses Association of the United States Inc.","alternateName":"ANA-US","url":"https://ana-us.com","logo":"https://ana-us.com/Photos/Logo_transparent.png","email":"info@ana-us.com","taxID":"41-4111892","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Burbank","addressRegion":"CA","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"NGO","@id":"https://ana-us.com/#organization","name":"Armenian Nurses Association of the United States Inc.","legalName":"Armenian Nurses Association of the United States Inc.","alternateName":"ANA-US","url":"https://ana-us.com/","logo":"https://ana-us.com/Photos/Logo_transparent.png","image":"https://ana-us.com/Photos/Logo_transparent.png","description":"California nonprofit public benefit corporation recognized as a tax-exempt public charity under Sections 501(c)(3) and 509(a)(2) of the Internal Revenue Code.","email":"info@ana-us.com","taxID":"41-4111892","nonprofitStatus":"https://schema.org/Nonprofit501c3","foundingDate":"2026","address":{"@type":"PostalAddress","addressLocality":"Burbank","addressRegion":"CA","addressCountry":"US"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  // Direct section links (index.html#programs): jump instantly on first load so the landing position is exact,
+  // then restore the page's normal smooth scrolling for every later navigation.
+  if (location.hash) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('load', function () {
+      setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 800);
+    });
+  }
+</script>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1403,20 +1427,131 @@
   @media (max-width: 560px) {
     .about-pillars { grid-template-columns: 1fr; }
   }
+
+  /* ===== ACCESSIBILITY & NAVIGATION CORRECTIONS =====
+     Additive only: nothing above is modified. None of these rules changes the appearance of the
+     page for mouse/touch visitors on desktop; the hamburger exists only where the existing
+     navigation is hidden or cannot fit (<= 936px). */
+
+  /* Keep anchor targets and keyboard focus clear of the 72px fixed navigation */
+  html { scroll-padding-top: 72px; }
+
+  /* Skip link: invisible until it receives keyboard focus */
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -200px;
+    z-index: 10000;
+    padding: 12px 20px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* Keyboard-only focus indicator (:focus-visible never matches for mouse or touch clicks) */
+  a:focus-visible,
+  button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  main:focus { outline: none; }
+
+  /* Mobile menu button: not rendered where the desktop navigation fits */
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    color: var(--gold);
+    cursor: pointer;
+  }
+
+  .nav-toggle-bars,
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .nav-toggle-bars { position: relative; }
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after { content: ''; position: absolute; left: 0; }
+  .nav-toggle-bars::before { top: -6px; }
+  .nav-toggle-bars::after { top: 6px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
+
+  @media (max-width: 936px) {
+    .nav-toggle { display: inline-flex; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5px);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px 0 32px;
+      height: calc(100vh - 72px);
+      height: calc(100dvh - 72px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--dark);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 0.5px solid var(--border-light); }
+    .nav-links li:last-child { border-bottom: 0; padding: 24px 32px 0; }
+    .nav-links a { display: block; padding: 18px 32px; }
+    .nav-links a::after { display: none; }
+    .nav-links .nav-cta { padding: 14px 22px; text-align: center; }
+
+    html.nav-open { overflow: hidden; scrollbar-gutter: stable; }
+    html.nav-open nav { background: var(--dark) !important; }
+  }
+
+  /* Visitors who request reduced motion: no scrolling marquee, no entrance or smooth-scroll motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    .marquee-track { animation: none !important; }
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to main content</a>
+
 <!-- NAVIGATION -->
-<nav>
+<header>
+<nav aria-label="Primary">
   <a href="index.html" class="nav-logo">
-    <img src="Photos/Logo_transparent.png" alt="ANA-US" class="nav-logo-img">
+    <img src="Photos/Logo_transparent.png" alt="" class="nav-logo-img">
     <div class="nav-logo-text">
       <span class="nav-abbr">ANA-US</span>
       <span class="nav-full">Armenian Nurses Association &middot; USA</span>
     </div>
   </a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+  <ul class="nav-links" id="primary-menu">
     <li><a href="#about">About</a></li>
     <li><a href="#programs">Programs</a></li>
     <li><a href="conference.html">Conference</a></li>
@@ -1425,7 +1560,9 @@
     <li><a href="donate.html" class="nav-cta">Support ANA-US</a></li>
   </ul>
 </nav>
+</header>
 
+<main id="main" tabindex="-1">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
@@ -1449,7 +1586,7 @@
     </div>
   </div>
   <div class="hero-right" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;background:radial-gradient(ellipse at center, rgba(13,27,62,0.8) 0%, rgba(14,14,14,0) 70%);position:relative;">
-    <img src="Photos/Logo_transparent.png" alt="ANA-US Seal" style="width:340px;height:340px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,0.6));opacity:0.95;">
+    <img src="Photos/Logo_transparent.png" alt="Official seal of the Armenian Nurses Association of the United States" style="width:340px;height:340px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,0.6));opacity:0.95;">
     <div style="position:absolute;bottom:56px;left:0;right:0;text-align:center;border-top:0.5px solid rgba(201,151,58,0.2);padding-top:28px;margin:0 clamp(24px,4vw,60px);">
       <div class="hero-creds">
         <div class="hero-cred">
@@ -1481,15 +1618,15 @@
     <div class="marquee-item"><span class="marquee-dot"></span> Cultural Competency Training</div>
     <div class="marquee-item"><span class="marquee-dot"></span> Networking &amp; Fellowship</div>
     <div class="marquee-item"><span class="marquee-dot"></span> Policy Advocacy</div>
-    <!-- Duplicate -->
-    <div class="marquee-item"><span class="marquee-dot"></span> Inaugural Nursing Conference</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Education &amp; Training Initiatives</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Professional Development</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Leadership Development</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Community Health Initiatives</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Cultural Competency Training</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Networking &amp; Fellowship</div>
-    <div class="marquee-item"><span class="marquee-dot"></span> Policy Advocacy</div>
+    <!-- Duplicate (hidden from assistive technology; visual loop only) -->
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Inaugural Nursing Conference</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Education &amp; Training Initiatives</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Professional Development</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Leadership Development</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Community Health Initiatives</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Cultural Competency Training</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Networking &amp; Fellowship</div>
+    <div class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span> Policy Advocacy</div>
   </div>
 </div>
 
@@ -1513,28 +1650,28 @@
 
     <div class="about-pillars">
       <div class="pillar">
-        <span class="pillar-icon"><i data-lucide="stethoscope"></i></span>
+        <span class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="stethoscope" aria-hidden="true" class="lucide lucide-stethoscope"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></svg></span>
         <div class="pillar-title">Professional Excellence</div>
         <p class="pillar-text">Elevating standards through continuous education and mentorship</p>
       </div>
       <div class="pillar">
-        <span class="pillar-icon"><i data-lucide="handshake"></i></span>
+        <span class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="handshake" aria-hidden="true" class="lucide lucide-handshake"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg></span>
         <div class="pillar-title">Cultural Advocacy</div>
         <p class="pillar-text">Championing cultural competency in patient care</p>
       </div>
       <div class="pillar">
-        <span class="pillar-icon"><i data-lucide="graduation-cap"></i></span>
+        <span class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span>
         <div class="pillar-title">Professional Development</div>
         <p class="pillar-text">Building future opportunities for Armenian nursing professionals</p>
       </div>
       <div class="pillar">
-        <span class="pillar-icon"><i data-lucide="globe"></i></span>
+        <span class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span>
         <div class="pillar-title">Community Health</div>
         <p class="pillar-text">Serving the Armenian diaspora with free health resources</p>
       </div>
     </div>
 
-    <div class="nonprofit-status" aria-label="Organization status">
+    <div class="nonprofit-status" role="group" aria-label="Organization status">
       <div class="nonprofit-status-grid">
         <div class="nonprofit-status-item">
           <span class="nonprofit-status-label">Federal Status</span>
@@ -1597,7 +1734,7 @@
         <p class="program-desc">Potential initiatives include nursing seminars, clinical workshops, evidence-based practice education and professional webinars. Activities remain in development.</p>
         <span class="program-link">Explore Possibilities &#8594;</span>
       </a>
-      <a href="mailto:membership@ana-us.com?subject=Mentorship%20Interest" class="program-card">
+      <a href="mailto:info@ana-us.com?subject=Mentorship%20Interest" class="program-card">
         <div class="program-num">02</div>
         <h3 class="program-title">Mentorship and Career Development</h3>
         <p class="program-desc">Proposed opportunities for career guidance, leadership development and peer support at different stages of nursing practice.</p>
@@ -1691,27 +1828,27 @@
           <div class="tier-name">Student Nurse</div>
           <div class="tier-price">$35<span>/year</span></div>
           <p class="tier-desc">For nursing students preparing to enter the profession and build meaningful professional connections.</p>
-          <a href="mailto:membership@ana-us.com?subject=Student%20Membership%20Inquiry" class="tier-cta">Join as Student &#8594;</a>
+          <a href="mailto:info@ana-us.com?subject=Student%20Membership%20Inquiry" class="tier-cta">Join as Student &#8594;</a>
         </div>
         <div class="tier-card featured">
           <div class="tier-badge">Professional Membership</div>
           <div class="tier-name">Professional</div>
           <div class="tier-price">$95<span>/year</span></div>
           <p class="tier-desc">For licensed nursing professionals committed to excellence, leadership and professional collaboration.</p>
-          <a href="mailto:membership@ana-us.com?subject=Professional%20Membership%20Inquiry" class="tier-cta">Join as Professional &#8594;</a>
+          <a href="mailto:info@ana-us.com?subject=Professional%20Membership%20Inquiry" class="tier-cta">Join as Professional &#8594;</a>
         </div>
         <div class="tier-card">
           <div class="tier-name">Associate / Supporter</div>
           <div class="tier-price">$65<span>/year</span></div>
           <p class="tier-desc">For healthcare allies, administrators and advocates who support the mission of ANA-US.</p>
-          <a href="mailto:membership@ana-us.com?subject=Associate%20Membership%20Inquiry" class="tier-cta">Join as Associate &#8594;</a>
+          <a href="mailto:info@ana-us.com?subject=Associate%20Membership%20Inquiry" class="tier-cta">Join as Associate &#8594;</a>
         </div>
         <div class="tier-card">
           <div class="tier-badge" style="background:var(--dark);color:var(--gold);border:0.5px solid var(--gold);">Proposed</div>
           <div class="tier-name">Founding Membership</div>
           <div class="tier-price">$150<span> first year</span></div>
           <p class="tier-desc">Proposed introductory recognition featuring permanent founding member recognition, a personalized membership certificate and applicable professional membership benefits.</p>
-          <a href="mailto:membership@ana-us.com?subject=Founding%20Membership%20Inquiry" class="tier-cta">Inquire about Founding Membership &#8594;</a>
+          <a href="mailto:info@ana-us.com?subject=Founding%20Membership%20Inquiry" class="tier-cta">Inquire about Founding Membership &#8594;</a>
         </div>
       </div>
     </div>
@@ -1771,25 +1908,25 @@
     </div>
     <div class="leadership-grid">
       <div class="leader-card">
-        <img src="Photos/President.PNG" alt="Hrachya Vardanyan, MD" class="leader-photo">
+        <img src="Photos/President.PNG" alt="Hrachya Vardanyan, MD" class="leader-photo" loading="lazy" decoding="async">
         <div class="leader-name">Hrachya Vardanyan, MD</div>
         <div class="leader-role">President &amp; Board Chair</div>
         <div class="leader-credential">Doctor of Medicine</div>
       </div>
       <div class="leader-card">
-        <img src="Photos/VICE PRESIDENT US.jpeg" alt="Vahe Anoyan, RN" class="leader-photo">
+        <img src="Photos/VICE%20PRESIDENT%20US.jpeg" alt="Vahe Anoyan, RN" class="leader-photo" loading="lazy" decoding="async">
         <div class="leader-name">Vahe Anoyan, RN</div>
         <div class="leader-role">Vice President &amp; Secretary</div>
         <div class="leader-credential">BSN, RN, J.D.</div>
       </div>
       <div class="leader-card">
-        <img src="Photos/Maria Vardanyan Photo.PNG" alt="Maria Vardanyan, MD" class="leader-photo">
+        <img src="Photos/Maria%20Vardanyan%20Photo.PNG" alt="Maria Vardanyan, MD" class="leader-photo" loading="lazy" decoding="async">
         <div class="leader-name">Maria Vardanyan, MD</div>
         <div class="leader-role">Director / Board Member</div>
         <div class="leader-credential">Doctor of Medicine</div>
       </div>
       <div class="leader-card">
-        <img src="Photos/Aleksandr-Petrosyan-Photo.PNG" alt="Aleksandr Petrosyan, RN" class="leader-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="Photos/Aleksandr-Petrosyan-Photo.PNG" alt="Aleksandr Petrosyan, RN" class="leader-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="leader-photo" style="display:none;background:var(--dark-3);align-items:center;justify-content:center;font-family:var(--font-serif);font-size:40px;font-weight:300;color:var(--gold);">AP</div>
         <div class="leader-name">Aleksandr Petrosyan, RN</div>
         <div class="leader-role">Director / Board Member</div>
@@ -1815,7 +1952,7 @@
 </section>
 
 <!-- JOIN CTA -->
-<section class="join-cta" id="membership">
+<section class="join-cta" id="join">
   <div class="join-cta-inner">
     <span class="join-eyebrow">Your Heritage. Your Profession. Your Community.</span>
     <h2 class="join-title">Ready to Make a<br><em>Difference?</em></h2>
@@ -1824,10 +1961,11 @@
     </p>
     <div class="join-actions">
       <a href="#membership" class="btn-primary">Join ANA-US Today</a>
-      <a href="mailto:membership@ana-us.com" class="btn-ghost">Contact Membership <span class="btn-arrow">&#8594;</span></a>
+      <a href="mailto:info@ana-us.com?subject=Membership%20Inquiry" class="btn-ghost">Contact Membership <span class="btn-arrow">&#8594;</span></a>
     </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1835,7 +1973,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo">
-          <img src="Photos/Logo_transparent.png" alt="ANA-US" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(201,151,58,0.3));flex-shrink:0;">
+          <img src="Photos/Logo_transparent.png" alt="" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(201,151,58,0.3));flex-shrink:0;">
           <span class="footer-brand-text">ANA-US</span>
         </a>
         <p class="footer-tagline">
@@ -1878,7 +2016,7 @@
       </div>
     </div>
     <p style="margin-top:36px;padding-top:24px;border-top:.5px solid var(--border);font-size:11px;color:var(--text-dim);line-height:1.8;">
-      The Armenian Nurses Association of the United States Inc. is a California nonprofit public benefit corporation recognized by the Internal Revenue Service as tax-exempt under Section 501(c)(3) and classified as a public charity under Section 509(a)(2). Federal EIN: 41-4111892. Contributions are tax-deductible to the extent permitted by law. Burbank, California, United States.
+      The Armenian Nurses Association of the United States Inc. is a California nonprofit public benefit corporation recognized by the Internal Revenue Service as a tax-exempt charitable organization under Section 501(c)(3) of the Internal Revenue Code and classified as a public charity under Section 509(a)(2). Federal EIN: 41-4111892. Contributions are tax-deductible to the extent permitted by applicable law. Burbank, California, United States.
     </p>
     <div class="footer-bottom">
       <p class="footer-copy">&copy; <span id="currentYear">2026</span> Armenian Nurses Association of the United States Inc. All rights reserved.</p>
@@ -1892,21 +2030,6 @@
 </footer>
 
 <script>
-  // Always start at top on load
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
-
-  // Smooth nav scroll behavior
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
   // Nav background intensify on scroll
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
@@ -1917,7 +2040,33 @@
     }
   });
   document.getElementById('currentYear').textContent = new Date().getFullYear();
-  lucide.createIcons();
+
+  // Accessible mobile menu (the button is only displayed where the desktop navigation is hidden or cannot fit)
+  (function () {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('primary-menu');
+    if (!toggle || !menu) return;
+    const root = document.documentElement;
+    const narrow = window.matchMedia('(max-width: 936px)');
+
+    function setOpen(open, returnFocus) {
+      menu.classList.toggle('open', open);
+      root.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && returnFocus) toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false, true);
+    });
+    document.addEventListener('click', e => {
+      if (menu.classList.contains('open') && !e.target.closest('nav')) setOpen(false);
+    });
+    const onChange = e => { if (!e.matches) setOpen(false); };
+    if (narrow.addEventListener) narrow.addEventListener('change', onChange); else narrow.addListener(onChange);
+  })();
 </script>
 </body>
 </html>
