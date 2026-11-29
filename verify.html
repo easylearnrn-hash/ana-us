@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Document Verification — ANA-US</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:         #0d1520;
+      --ink-mid:     #2c3a50;
+      --ink-muted:   #556070;
+      --paper:       #faf8f4;
+      --gold:        #8b7340;
+      --gold-lt:     #b8994e;
+      --gold-bright: #d4b96a;
+      --gold-pale:   rgba(139,115,64,.09);
+      --gold-rule:   rgba(139,115,64,.32);
+      --dark:        #0f1319;
+      --panel:       #161b24;
+      --panel-lt:    #1d2433;
+      --border:      rgba(255,255,255,.07);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--dark);
+      font-family: 'Inter', sans-serif;
+      color: rgba(255,255,255,.85);
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 58px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar__logo {
+      width: 34px;
+      height: 34px;
+      opacity: .7;
+      object-fit: contain;
+    }
+
+    .topbar__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255,255,255,.9);
+      letter-spacing: .04em;
+    }
+
+    .topbar__sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+    }
+
+    .topbar__page {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+
+    .topbar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: background .16s, border-color .16s;
+    }
+
+    .topbar__back:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    /* ── PAGE WRAP ── */
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .hero__logo {
+      width: 72px;
+      height: 72px;
+      opacity: .55;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 24px;
+    }
+
+    .hero__eyebrow {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .hero__h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: rgba(255,255,255,.93);
+      line-height: 1.1;
+      letter-spacing: .02em;
+    }
+
+    .hero__sub {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,.38);
+      line-height: 1.7;
+    }
+
+    .hero__rule {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 0;
+    }
+
+    /* ── SEARCH CARD ── */
+    .search-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      border-radius: 0 0 10px 10px;
+      padding: 32px 32px 36px;
+    }
+
+    .search-card__label {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .search-card__hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,.32);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .search-card__hint code {
+      font-family: 'Courier New', monospace;
+      background: rgba(255,255,255,.05);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      color: var(--gold-lt);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 7px;
+      padding: 13px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.9);
+      outline: none;
+      transition: border-color .18s, background .18s;
+    }
+
+    .search-input::placeholder {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0;
+      color: rgba(255,255,255,.22);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-lt);
+      background: rgba(255,255,255,.06);
+    }
+
+    .search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 7px;
+      border: 1px solid var(--gold-lt);
+      background: var(--gold);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover {
+      background: #9c8350;
+      border-color: var(--gold-bright);
+    }
+
+    .search-btn:active { transform: scale(.97); }
+
+    .search-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* ── STATUS MESSAGES ── */
+    .status {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status--searching { color: var(--gold-lt); }
+    .status--error     { color: #e87070; }
+    .status--ok        { color: #6fcf8a; }
+
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(184,153,78,.3);
+      border-top-color: var(--gold-lt);
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RESULT CARD ── */
+    .result {
+      display: none;
+      margin-top: 32px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .result--visible { display: block; }
+
+    .result__header {
+      padding: 22px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .result__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .result__badge--verified {
+      background: rgba(111,207,138,.1);
+      border: 1px solid rgba(111,207,138,.25);
+      color: #6fcf8a;
+    }
+
+    .result__badge::before {
+      content: "";
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .result__dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      border-radius: 7px;
+      border: 1px solid var(--gold-lt);
+      background: var(--gold);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .18s, border-color .18s, transform .1s;
+      flex-shrink: 0;
+    }
+
+    .result__dl-btn:hover {
+      background: #9c8350;
+      border-color: var(--gold-bright);
+    }
+
+    .result__dl-btn:active { transform: scale(.97); }
+
+    .result__body {
+      padding: 24px 28px;
+    }
+
+    .result__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: rgba(255,255,255,.93);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .meta-item__key {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.28);
+    }
+
+    .meta-item__val {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--gold-lt);
+      word-break: break-all;
+    }
+
+    .meta-item__val--serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      color: rgba(255,255,255,.78);
+    }
+
+    .result__footer {
+      padding: 14px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,.28);
+    }
+
+    .result__footer svg { flex-shrink: 0; opacity: .5; }
+
+    /* ── NOT FOUND ── */
+    .not-found {
+      display: none;
+      margin-top: 32px;
+      text-align: center;
+      padding: 44px 24px;
+      background: var(--panel);
+      border: 1px solid rgba(232,112,112,.18);
+      border-radius: 10px;
+    }
+
+    .not-found--visible { display: block; }
+
+    .not-found__icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      opacity: .55;
+      display: block;
+    }
+
+    .not-found__h {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 8px;
+    }
+
+    .not-found__p {
+      font-size: 13px;
+      color: rgba(255,255,255,.32);
+      line-height: 1.65;
+    }
+
+    /* ── GOLD DIVIDER ── */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-rule), transparent);
+      margin: 56px 0;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .how__step {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
+    }
+
+    .how__n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: .55;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .how__title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 6px;
+    }
+
+    .how__desc {
+      font-size: 12px;
+      color: rgba(255,255,255,.32);
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-footer__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-footer__logo {
+      width: 28px; height: 28px;
+      opacity: .4;
+      object-fit: contain;
+    }
+
+    .page-footer__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(255,255,255,.4);
+    }
+
+    .page-footer__copy {
+      font-size: 11px;
+      color: rgba(255,255,255,.22);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0 20px; }
+      .wrap { padding: 40px 16px 80px; }
+      .search-card { padding: 22px 20px 26px; }
+      .input-row { flex-direction: column; }
+      .how { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .result__header { flex-direction: column; }
+      .page-footer { flex-direction: column; text-align: center; }
+      .page-footer__copy { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── TOP BAR ── -->
+  <div class="topbar">
+    <div class="topbar__brand">
+      <img src="favicon.png" class="topbar__logo" alt="ANA-US" />
+      <span class="topbar__name">ANA&#x2009;&#x2009;US</span>
+      <div class="topbar__sep"></div>
+      <span class="topbar__page">Document Verification</span>
+    </div>
+    <a href="index.html" class="topbar__back">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Website
+    </a>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ── HERO ── -->
+    <div class="hero">
+      <img src="favicon.png" class="hero__logo" alt="ANA-US Official Logo" />
+      <span class="hero__eyebrow">Armenian Nurses Association of the United States Inc</span>
+      <h1 class="hero__h1">Document Verification</h1>
+      <p class="hero__sub">
+        Enter an ANA-US Document Number or Reference Number to verify authenticity,
+        view document details, and download the official stored copy.
+      </p>
+      <div class="hero__rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- ── SEARCH CARD ── -->
+    <div class="search-card">
+      <span class="search-card__label">Enter Document No. or Reference No.</span>
+      <p class="search-card__hint">
+        Examples:&nbsp;
+        <code>ANA-US-BL-20260308-RVK4812</code>&nbsp; (bylaws) &nbsp;&nbsp;
+        <code>ANA-US-20260308-TXM2390</code>&nbsp; (letterhead)
+      </p>
+      <div class="input-row">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="e.g. ANA-US-BL-20260101-ABC1234"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="search-btn" id="searchBtn" onclick="lookupDoc()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Verify
+        </button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+    <!-- ── RESULT ── -->
+    <div class="result" id="resultCard">
+      <div class="result__header">
+        <div>
+          <span class="result__badge result__badge--verified">&#10003;&nbsp; Verified</span>
+          <div class="result__title" id="resTitle" style="margin-top:12px">—</div>
+        </div>
+        <button class="result__dl-btn" id="dlBtn" onclick="downloadDoc()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Download
+        </button>
+      </div>
+      <div class="result__body">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-item__key">Document No.</span>
+            <span class="meta-item__val" id="resDocNum">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__key">Reference No.</span>
+            <span class="meta-item__val" id="resRefNum">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__key">Document Type</span>
+            <span class="meta-item__val meta-item__val--serif" id="resType">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__key">Date Issued</span>
+            <span class="meta-item__val meta-item__val--serif" id="resDate">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__key">President &amp; CEO</span>
+            <span class="meta-item__val meta-item__val--serif" id="resPresident">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-item__key">CFO &amp; Secretary</span>
+            <span class="meta-item__val meta-item__val--serif" id="resCFO">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="result__footer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        This document is stored in the ANA-US permanent registry.
+        The downloaded file is the exact original HTML as generated by ANA-US systems.
+      </div>
+    </div>
+
+    <!-- ── NOT FOUND ── -->
+    <div class="not-found" id="notFoundCard">
+      <span class="not-found__icon">🔍</span>
+      <div class="not-found__h">Document Not Found</div>
+      <p class="not-found__p">
+        No ANA-US document was found matching that number.<br>
+        Please check the number and try again, or contact
+        <a href="mailto:info@ana-us.org" style="color:var(--gold-lt);text-decoration:none">info@ana-us.org</a>.
+      </p>
+    </div>
+
+    <!-- ── DIVIDER ── -->
+    <div class="gold-divider" aria-hidden="true"></div>
+
+    <!-- ── HOW IT WORKS ── -->
+    <div class="how" aria-label="How document verification works">
+      <div class="how__step">
+        <div class="how__n">01</div>
+        <div class="how__title">Enter the Number</div>
+        <div class="how__desc">
+          Locate the Document No. or Reference No. on the bottom-right corner
+          of any ANA-US official document.
+        </div>
+      </div>
+      <div class="how__step">
+        <div class="how__n">02</div>
+        <div class="how__title">Verify Instantly</div>
+        <div class="how__desc">
+          Our system checks the permanent ANA-US document registry and confirms
+          authenticity in real time.
+        </div>
+      </div>
+      <div class="how__step">
+        <div class="how__n">03</div>
+        <div class="how__title">Download Original</div>
+        <div class="how__desc">
+          Download the exact original HTML file as stored at time of issuance —
+          bit-for-bit identical to what was generated.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGE FOOTER ── -->
+    <footer class="page-footer">
+      <div class="page-footer__brand">
+        <img src="favicon.png" class="page-footer__logo" alt="ANA-US" />
+        <span class="page-footer__name">ANA&#x2009;&#x2009;US</span>
+      </div>
+      <div class="page-footer__copy">
+        &copy; <span class="yr"></span> Armenian Nurses Association of the United States Inc.<br>
+        All rights reserved. Unauthorized use of ANA-US documents is prohibited.
+      </div>
+    </footer>
+
+  </div><!-- /.wrap -->
+
+  <script>
+    /* ── Year fill ── */
+    document.querySelectorAll('.yr').forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+
+    /* ── Supabase config ── */
+    const SB_URL = 'https://auqahycecxgnippvbora.supabase.co';
+    const SB_KEY = 'sb_publishable_WZpxG_5aHMgQxRDY4tXXhw_TcK5PCp_';
+
+    /* ── Stored result for download ── */
+    let _storedHTML    = null;
+    let _storedDocNum  = null;
+
+    /* ── Lookup ── */
+    async function lookupDoc() {
+      const raw   = document.getElementById('searchInput').value.trim().toUpperCase();
+      const btn   = document.getElementById('searchBtn');
+      const msg   = document.getElementById('statusMsg');
+      const resCard   = document.getElementById('resultCard');
+      const nfCard    = document.getElementById('notFoundCard');
+
+      if (!raw) {
+        setStatus('error', null, 'Please enter a Document Number or Reference Number.');
+        return;
+      }
+
+      /* Reset */
+      resCard.classList.remove('result--visible');
+      nfCard.classList.remove('not-found--visible');
+      _storedHTML   = null;
+      _storedDocNum = null;
+      btn.disabled  = true;
+
+      setStatus('searching', null, 'Searching ANA-US registry…');
+
+      try {
+        /* Try doc_number first, then ref_number */
+        let row = await querySupabase('doc_number', raw);
+        if (!row) row = await querySupabase('ref_number', raw);
+
+        if (!row) {
+          setStatus('error', null, 'No record found.');
+          nfCard.classList.add('not-found--visible');
+        } else {
+          setStatus('ok', null, 'Document verified ✓');
+          populateResult(row);
+          resCard.classList.add('result--visible');
+        }
+      } catch (err) {
+        setStatus('error', null, 'Network error — please try again.');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function querySupabase(field, value) {
+      const url = `${SB_URL}/rest/v1/documents?${field}=eq.${encodeURIComponent(value)}&limit=1`;
+      const res = await fetch(url, {
+        headers: {
+          'apikey':        SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY,
+          'Accept':        'application/json'
+        }
+      });
+      if (!res.ok) throw new Error('Supabase error: ' + res.status);
+      const data = await res.json();
+      return data && data.length > 0 ? data[0] : null;
+    }
+
+    function populateResult(row) {
+      _storedHTML   = row.html_content  || '';
+      _storedDocNum = row.doc_number    || 'ANA-US-DOCUMENT';
+
+      setText('resTitle',     row.doc_title   || row.doc_type || 'ANA-US Document');
+      setText('resDocNum',    row.doc_number  || '—');
+      setText('resRefNum',    row.ref_number  || '—');
+      setText('resType',      row.doc_type    || '—');
+      setText('resPresident', row.officer_president || 'Hrachya Vardanyan');
+      setText('resCFO',       row.officer_cfo        || 'Vahe Anoyan');
+
+      if (row.created_at) {
+        const d = new Date(row.created_at);
+        setText('resDate', d.toLocaleDateString('en-US', {
+          year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        }));
+      } else {
+        setText('resDate', '—');
+      }
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function setStatus(type, spinner, text) {
+      const el = document.getElementById('statusMsg');
+      el.className = 'status';
+      el.innerHTML = '';
+      if (type === 'searching') {
+        el.classList.add('status--searching');
+        const s = document.createElement('div');
+        s.className = 'spinner';
+        el.appendChild(s);
+      } else if (type === 'error') {
+        el.classList.add('status--error');
+      } else if (type === 'ok') {
+        el.classList.add('status--ok');
+      }
+      const t = document.createTextNode(text);
+      el.appendChild(t);
+    }
+
+    function downloadDoc() {
+      if (!_storedHTML) return;
+      const blob = new Blob([_storedHTML], { type: 'text/html;charset=utf-8' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = `${_storedDocNum}.html`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      }, 500);
+    }
+
+    /* ── Allow Enter key to trigger search ── */
+    document.getElementById('searchInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') lookupDoc();
+    });
+
+    /* ── Pre-fill from URL param (?doc=ANA-US-BL-...) ── */
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const pre    = params.get('doc') || params.get('ref');
+      if (pre) {
+        document.getElementById('searchInput').value = pre;
+        lookupDoc();
+      }
+    })();
+  </script>
+
+</body>
+</html>

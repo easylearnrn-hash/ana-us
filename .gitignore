@@ -1,0 +1,80 @@
+# =============================================================================
+# ANA-US website - files that must NEVER be published.
+# This repository is PUBLIC and is served as-is by GitHub Pages.
+# If a file is not meant to be readable by anyone on the internet, ignore it here.
+# =============================================================================
+
+# --- Private organizational documents ----------------------------------------
+# Incorporation, EIN, IRS / Pay.gov filings, bylaws, resumes, scans.
+/Non profit/
+/FILE ASAP/
+/Resumes/
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.pages
+*.numbers
+*.key.zip
+
+# --- Internal tools (not part of the public website) --------------------------
+# Official-document generators embed officer signatures and write to the
+# document registry; the admin panel has no login. Keep them local.
+/blank.html
+/bylaws.html
+/admin.html
+
+# --- Officer signature images -------------------------------------------------
+/Photos/President sign.png
+/Photos/VICE PRESIDENT US Sign.png
+*signature*
+
+# --- People not yet published on the website ---------------------------------
+/Photos/Asatur Chakmanyan.PNG
+/Photos/Tatevik Anoyan.JPG
+
+# --- Source / print design files and development helpers ---------------------
+*.cdr
+*.ai
+*.psd
+*.sketch
+*.fig
+/Favicon/
+/favicon_base64_short.txt
+/supabase_setup.sql
+*.sql
+
+# --- Secrets, credentials and environment files ------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+secrets.*
+credentials*.json
+service-account*.json
+.npmrc
+.netrc
+
+# --- macOS, iCloud, editor and tooling noise ---------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.icloud
+*.nosync
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+node_modules/
+*.log
