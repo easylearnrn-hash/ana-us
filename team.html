@@ -33,7 +33,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="footer.css">
 <style>
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -125,16 +125,16 @@
   .meta-value a{color:var(--gold);text-decoration:none;}
 
   /* BOARD SECTION */
-  .board-section{padding:100px 0;border-bottom:0.5px solid var(--border);}
-  .board-section:last-of-type{border-bottom:none;padding-bottom:140px;}
-  .board-inner{max-width:1320px;margin:0 auto;padding:0 80px;}
-  .board-heading{display:flex;align-items:center;gap:20px;margin-bottom:56px;}
+  .board-section{padding:56px 0;border-bottom:0.5px solid var(--border);}
+  .board-section:last-of-type{border-bottom:none;padding-bottom:80px;}
+  .board-inner{max-width:1080px;margin:0 auto;padding:0 80px;}
+  .board-heading{display:flex;align-items:center;gap:20px;margin-bottom:28px;}
   .board-eyebrow{font-size:9px;font-weight:500;letter-spacing:0.38em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
   .board-hdivider{flex:1;height:0.5px;background:var(--border-light);}
   .board-count{font-size:11px;font-weight:300;color:var(--text-dim);white-space:nowrap;}
 
   /* MEMBER CARDS */
-  .board-grid{display:grid;gap:32px;background:transparent;}
+  .board-grid{display:grid;gap:20px;background:transparent;}
   .board-grid--2{grid-template-columns:1fr 1fr;}
   .board-grid--3{grid-template-columns:repeat(3,1fr);}
   .board-grid--4{grid-template-columns:repeat(4,1fr);}
@@ -159,7 +159,7 @@
   .board-card:hover::after{transform:scaleX(1);}
 
   .card-photo-wrap{
-    width:100%;aspect-ratio:3/4;overflow:hidden;
+    width:100%;aspect-ratio:1/1;overflow:hidden;
     position:relative;background:var(--dark-3);
     border-bottom:0.5px solid var(--border-light);
   }
@@ -178,7 +178,7 @@
     position:absolute;inset:0;
     background:linear-gradient(to top, rgba(14,14,14,0.85) 0%, transparent 55%);
     opacity:0;transition:opacity 0.4s;
-    display:flex;align-items:flex-end;padding:28px;
+    display:flex;align-items:flex-end;padding:18px;
   }
   .board-card:hover .card-overlay{opacity:1;}
   .card-excerpt{
@@ -187,20 +187,20 @@
   }
   .board-card:hover .card-excerpt{transform:translateY(0);}
 
-  .card-body{padding:28px 28px 32px;}
+  .card-body{padding:18px 20px 20px;}
   .card-badge{
     font-size:8px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;
     color:var(--dark);background:var(--gold);
-    padding:4px 12px;display:inline-block;margin-bottom:14px;
+    padding:4px 12px;display:inline-block;margin-bottom:10px;
   }
   .card-name{
     font-family:var(--font-serif);font-size:20px;font-weight:400;
     color:var(--white);line-height:1.15;margin-bottom:4px;
   }
-  .card-cred{font-size:11px;font-weight:300;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:18px;}
+  .card-cred{font-size:11px;font-weight:300;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:12px;}
   .card-footer{
     display:flex;align-items:center;justify-content:space-between;
-    padding-top:16px;border-top:0.5px solid var(--border-light);
+    padding-top:10px;border-top:0.5px solid var(--border-light);
   }
   .card-location{font-size:11px;font-weight:300;color:var(--text-dim);letter-spacing:0.04em;}
   .card-arrow{
@@ -371,7 +371,7 @@
         <div class="meta-cell"><div class="meta-label">Jurisdiction</div><div class="meta-value">Nationwide</div></div>
         <div class="meta-cell"><div class="meta-label">Credential</div><div class="meta-value">Doctor of Medicine</div></div>
         <div class="meta-cell"><div class="meta-label">Expertise</div><div class="meta-value">Clinical Research &middot; Governance</div></div>
-        <div class="meta-cell"><div class="meta-label">Contact</div><div class="meta-value"><a href="mailto:h.vardanyan@ana-us.com">h.vardanyan@ana-us.com</a></div></div>
+        <div class="meta-cell"><div class="meta-label">Contact</div><div class="meta-value"><a href="mailto:h.vardanyan@anaus.org">h.vardanyan@anaus.org</a></div></div>
       </div>
     </div>
   </div>
@@ -400,7 +400,7 @@ Mr. Anoyan currently serves as an RN Supervisor at a rehabilitation facility in 
 In parallel, he practices as a Perioperative Nurse, supporting surgical teams through preoperative assessments, operating room preparation, patient monitoring, and post-operative pain management. Additionally, as an RN Case Manager in hospice care, he coordinates individualized care plans and continuously evaluates outcomes to support comfort, dignity, and quality of life.
 
 Mr. Anoyan holds an Associate Degree in Nursing and a Bachelor of Science in Nursing, along with a first professional degree in Law (J.D.), providing him with a unique interdisciplinary perspective that bridges healthcare, ethics, and regulatory compliance. He maintains certifications including BLS, ACLS, PALS, wound care, IV therapy, NIH Stroke Scale, OSHA and HIPAA compliance."
-        data-email="v.anoyan@ana-us.com"
+        data-email="v.anoyan@anaus.org"
         data-photo="Photos/VICE%20PRESIDENT%20US.jpeg">
         <div class="card-photo-wrap">
           <img src="Photos/VICE%20PRESIDENT%20US.jpeg" alt="Vahe Anoyan, RN" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -429,7 +429,7 @@ Mr. Anoyan holds an Associate Degree in Nursing and a Bachelor of Science in Nur
         data-bio="Maria Vardanyan, MD supports ANA-US operations and helps lead mentorship programming. Her work centers on strengthening the professional pipeline, connecting new nurses to experienced mentors, and maintaining high standards of clinical practice.
 
 As Director and Board Member, she plays a key role in program delivery, operational leadership, and member engagement initiatives across the association."
-        data-email="m.vardanyan@ana-us.com"
+        data-email="m.vardanyan@anaus.org"
         data-photo="Photos/Maria%20Vardanyan%20Photo.PNG">
         <div class="card-photo-wrap">
           <img src="Photos/Maria%20Vardanyan%20Photo.PNG" alt="Maria Vardanyan, MD" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -456,7 +456,7 @@ As Director and Board Member, she plays a key role in program delivery, operatio
         data-location="Yerevan, Armenia"
         data-specialties="Community Outreach;Prevention;Partnerships"
         data-bio="Aleksandr Petrosyan, RN leads community outreach initiatives, coordinating screenings and prevention education events for Armenian communities across the United States. He works closely with community organizations to expand ANA-US service impact and build long-term partnerships that improve public health outcomes."
-        data-email="a.petrosyan@ana-us.com"
+        data-email="a.petrosyan@anaus.org"
         data-photo="Photos/Aleksandr-Petrosyan-Photo.PNG">
         <div class="card-photo-wrap">
           <img src="Photos/Aleksandr-Petrosyan-Photo.PNG" alt="Aleksandr Petrosyan, RN" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -499,7 +499,7 @@ As Director and Board Member, she plays a key role in program delivery, operatio
         data-bio="Narine Petrosyan, RN, MPH designs ANA-US education programming, including webinars and workshops aligned with evidence-based practice. She focuses on quality improvement, public health impact, and practical resources members can apply immediately.
 
 Her work includes CE program design, speaker coordination, and the development of clinical learning resources that support Armenian nurses at all levels of practice."
-        data-email="n.petrosyan@ana-us.com"
+        data-email="n.petrosyan@anaus.org"
         data-photo="">
         <div class="card-photo-wrap">
           <div class="card-initials">NP</div>
@@ -525,7 +525,7 @@ Her work includes CE program design, speaker coordination, and the development o
         data-location="Texas"
         data-specialties="Member Services;Enrollment;Communications"
         data-bio="Ani Vardanyan, RN manages membership enrollment and member support. She focuses on onboarding, communications, and ensuring members can access programs, events, and resources efficiently. Her work is essential to building the growing ANA-US community."
-        data-email="a.vardanyan@ana-us.com"
+        data-email="a.vardanyan@anaus.org"
         data-photo="">
         <div class="card-photo-wrap">
           <div class="card-initials">AV</div>
@@ -575,7 +575,7 @@ Prior to her work in the United States, Ms. Aslanyan served as an HR Specialist 
 Academically, Ms. Aslanyan is currently pursuing an Associate Degree in Nursing, building upon her formal training as an Administrative Medical Assistant and her clinical certifications in medical assisting, phlebotomy, and ECG technology. She also holds a Master&rsquo;s Degree in International Relations and a Bachelor&rsquo;s Degree in Foreign Languages, providing her with a strong foundation in cross-cultural communication and professional engagement.
 
 Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultural and linguistic competence to healthcare and professional settings. As a Speaker Member of ANA-US, she is dedicated to supporting the association&rsquo;s mission through professionalism, collaboration, and a commitment to excellence in healthcare practice."
-        data-email="a.aslanyan@ana-us.com"
+        data-email="a.aslanyan@anaus.org"
         data-photo="Photos/Anahit%20Aslanyan.PNG">
         <div class="card-photo-wrap">
           <img src="Photos/Anahit%20Aslanyan.PNG" alt="Anahit Aslanyan" class="card-photo" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -716,10 +716,10 @@ Fluent in English, Armenian, and Russian, Anahit Aslanyan brings valuable cultur
         <div class="footer-col">
           <h3 class="footer-col-title">Connect</h3>
           <ul class="footer-links">
-            <li><a href="mailto:info@ana-us.com?subject=General%20Inquiry">Contact Us</a></li>
+            <li><a href="mailto:info@anaus.org?subject=General%20Inquiry">Contact Us</a></li>
             <li><a href="corporate-partnerships.html">Become a Sponsor</a></li>
             <li><a href="donate.html">Support Our Mission</a></li>
-            <li><a href="mailto:info@ana-us.com">info@ana-us.com</a></li>
+            <li><a href="mailto:info@anaus.org">info@anaus.org</a></li>
             <li><span class="footer-text">Burbank, California, United States</span></li>
           </ul>
         </div>
