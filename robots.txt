@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ana-us.com/sitemap.xml
+Sitemap: https://www.anaus.org/sitemap.xml
