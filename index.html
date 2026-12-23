@@ -1785,7 +1785,11 @@
         // Load failures fire on the last source; failures during playback fire on the video
         fallback.addEventListener('error', retry);
         video.addEventListener('error', retry);
+        // preload="none" spares phones the download, but Safari can stall forever if it is still set when play() runs
+        video.preload = 'auto';
         var played = video.play();
+        // Never leave the space empty on a slow connection; the 'playing' listener swaps the video back in
+        setTimeout(function () { if (!video.currentTime) show(false); }, 3000);
         // Load failures are handled above; this covers blocked autoplay (e.g. iPhone Low Power Mode)
         if (played) played.catch(function () { if (!video.error && !retried) show(false); });
       })();
