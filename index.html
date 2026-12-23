@@ -209,6 +209,8 @@
     position: relative;
     z-index: 2;
     container-type: inline-size;
+    /* fadeUp starts this text 30px low; without this, the browser restores scroll from it and drifts 30px per refresh */
+    overflow-anchor: none;
   }
 
   .hero-tag {
@@ -318,6 +320,36 @@
                 linear-gradient(to right, var(--dark) 0%, transparent 25%);
     z-index: 1;
   }
+
+  .hero-logo {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;
+  }
+
+  /* The seal fills only the middle of the 16:9 frame; 624x351 renders it at the same size as the still logo */
+  .hero-logo-video {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 624px;
+    height: 351px;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.95;
+    /* The MP4 has a black background; screen makes black invisible. A z-index, transform, filter or opacity
+       on .hero-logo or .hero-right would isolate the blend and bring the black box back */
+    mix-blend-mode: screen;
+    /* Softens the frame edges, where the flying pieces would otherwise be cut off sharply */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .hero-logo.is-animated .hero-logo-video { display: block; }
+  .hero-logo.is-animated img { opacity: 0 !important; }
 
   .hero-image {
     width: 100%;
@@ -1720,7 +1752,44 @@
     </div>
   </div>
   <div class="hero-right" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;background:radial-gradient(ellipse at center, rgba(13,27,62,0.8) 0%, rgba(14,14,14,0) 70%);position:relative;">
-    <img src="Photos/Logo_transparent.png" alt="Official seal of the Armenian Nurses Association of the United States" style="width:340px;height:340px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,0.6));opacity:0.95;">
+    <div class="hero-logo">
+      <img src="Photos/Logo_transparent.png" alt="Official seal of the Armenian Nurses Association of the United States" style="width:340px;height:340px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,0.6));opacity:0.95;">
+      <!-- Smallest first; the browser downloads only the first format it supports. Keep the H.264 file last: the script below retries it -->
+      <video class="hero-logo-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source src="Real%20Logo/video/ANA-US-Website-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+        <source src="Real%20Logo/video/ANA-US-Website-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
+        <source src="Real%20Logo/video/ANA-US-Website.mp4" type="video/mp4">
+      </video>
+    </div>
+    <script>
+      // The still logo stays for small screens (hero art hidden), reduced motion, and browsers that can't play the video
+      (function () {
+        if (!window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)').matches) return;
+        var logo = document.querySelector('.hero-logo');
+        var video = logo.querySelector('video');
+        function show(animated) { logo.classList.toggle('is-animated', animated); }
+        show(true);
+        // A page opened in a background tab can reject play() and then resume by itself once visible
+        video.addEventListener('playing', function () { show(true); });
+        // VS Code's built-in browser can't stream larger local videos, so retry once from memory before giving up
+        var retried = false;
+        var fallback = video.lastElementChild;
+        function retry() {
+          if (retried) { show(false); return; }
+          retried = true;
+          fetch(fallback.src)
+            .then(function (response) { return response.blob(); })
+            .then(function (blob) { video.src = URL.createObjectURL(blob); return video.play(); })
+            .catch(function () { show(false); });
+        }
+        // Load failures fire on the last source; failures during playback fire on the video
+        fallback.addEventListener('error', retry);
+        video.addEventListener('error', retry);
+        var played = video.play();
+        // Load failures are handled above; this covers blocked autoplay (e.g. iPhone Low Power Mode)
+        if (played) played.catch(function () { if (!video.error && !retried) show(false); });
+      })();
+    </script>
     <div class="hero-creds-wrap">
       <div class="hero-creds">
         <div class="hero-cred">
