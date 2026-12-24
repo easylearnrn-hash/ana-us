@@ -347,7 +347,8 @@
     mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
 
-  .hero-logo-media > * {
+  .hero-logo-media video,
+  .hero-logo-media img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1707,7 +1708,7 @@
   }
 </style>
 <link rel="stylesheet" href="footer.css">
-<script src="logo-animation.js"></script>
+<script src="logo-animation.js?v=2"></script>
 </head>
 <body>
 
@@ -1761,7 +1762,7 @@
   <div class="hero-right" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;background:radial-gradient(ellipse at center, rgba(13,27,62,0.8) 0%, rgba(14,14,14,0) 70%);position:relative;">
     <div class="hero-logo">
       <img src="Photos/Logo_transparent.png" alt="Official seal of the Armenian Nurses Association of the United States" style="width:340px;height:340px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 24px rgba(0,0,0,0.6));opacity:0.95;">
-      <div class="hero-logo-media" data-first-frame="Real%20Logo/video/ANA-US-Website-first-frame.jpg" data-animated-image="Real%20Logo/video/ANA-US-Website-animated.webp" aria-hidden="true">
+      <div class="hero-logo-media" data-first-frame="Real%20Logo/video/ANA-US-Website-first-frame.jpg" data-animated-mp4="Real%20Logo/video/ANA-US-Website-image.mp4" data-animated-avif="Real%20Logo/video/ANA-US-Website-image.avif" aria-hidden="true">
         <!-- Smallest first; the browser downloads only the first format it supports -->
         <video muted playsinline preload="none" tabindex="-1">
           <source src="Real%20Logo/video/ANA-US-Website-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
